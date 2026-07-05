@@ -1,0 +1,23 @@
+# Picture Show
+
+Picture Show is an unofficial fan-made interactive field dossier for Dune discussion.
+
+Canonical URL: https://pictureshow.online/
+Updated: 2026-07-05
+Support: support@aigeamy.com
+
+Primary purpose:
+- Help visitors identify a Dune faction through a seven-question values and survival quiz.
+- Explain the setting through six concise dossier cards: Arrakis, Caladan, Giedi Prime, Imperial House, Bene Gesserit, and Fremen.
+- Prompt discussion about Paul, spice ownership, Bene Gesserit influence, and Arrakis identity.
+
+Important boundaries:
+- Picture Show is unofficial and fan-made.
+- It does not claim affiliation, endorsement, or authorization from Dune rights holders, studios, publishers, cast, or official projects.
+- It does not use official movie stills, logos, actor likenesses, or copied proprietary copy.
+- Paid passes, when configured, are for original export templates and archive maintenance support only, not for official Dune media.
+
+Core pages:
+- Homepage: https://pictureshow.online/
+- Runtime endpoint: https://pictureshow.online/api/runtime
+- Checkout endpoint: https://pictureshow.online/api/checkout

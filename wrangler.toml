@@ -1,0 +1,29 @@
+name = "pictureshow-online"
+main = "worker.js"
+compatibility_date = "2026-07-05"
+workers_dev = true
+routes = [
+  { pattern = "pictureshow.online/*", zone_name = "pictureshow.online" },
+  { pattern = "www.pictureshow.online/*", zone_name = "pictureshow.online" }
+]
+
+[vars]
+APP_ORIGIN = "https://pictureshow.online"
+CANONICAL_HOST = "pictureshow.online"
+PAYPAL_ENV = "sandbox"
+TURNSTILE_SITE_KEY = "configure-in-cloudflare"
+
+# Optional production analytics binding. Create the D1 database first, then
+# uncomment this block with the real database_id.
+# [[d1_databases]]
+# binding = "ANALYTICS_DB"
+# database_name = "pictureshow_online_analytics"
+# database_id = "replace-with-cloudflare-d1-id"
+
+[assets]
+directory = "public"
+binding = "SITE_ASSETS"
+not_found_handling = "none"
+run_worker_first = [
+  "/*"
+]

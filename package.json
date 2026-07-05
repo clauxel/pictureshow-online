@@ -1,0 +1,11 @@
+{
+  "name": "pictureshow-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check worker.js && node scripts/validate-site.mjs",
+    "deploy": "../saas-management-platform/node_modules/.bin/wrangler deploy",
+    "dev:worker": "../saas-management-platform/node_modules/.bin/wrangler dev --port 8799 --ip 127.0.0.1"
+  }
+}

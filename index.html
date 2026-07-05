@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picture Show | Dune Imperial Field Dossier Quiz and Atlas</title>
+  <meta name="description" content="Picture Show is an unofficial Dune fan field dossier with a faction quiz, a three-minute world atlas, and debate prompts for Arrakis, spice, Paul, and the great houses.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="picture show, Dune quiz, Dune faction quiz, Arrakis atlas, Fremen, Atreides, Harkonnen, Bene Gesserit, Spacing Guild">
+  <link rel="canonical" href="https://pictureshow.online/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Picture Show">
+  <meta property="og:title" content="Picture Show - Dune Imperial Field Dossier">
+  <meta property="og:description" content="Find your Dune faction, learn the world in three minutes, and start the hard arguments that make the story worth discussing.">
+  <meta property="og:url" content="https://pictureshow.online/">
+  <meta property="og:image" content="https://pictureshow.online/assets/imperial-dossier-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Picture Show - Dune Imperial Field Dossier">
+  <meta name="twitter:description" content="An unofficial Dune fan dossier with a faction quiz, atlas cards, debate prompts, and a supporter pass preview.">
+  <meta name="theme-color" content="#15110c">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #17120c;
+      --night: #0d0c09;
+      --night-soft: #15110c;
+      --paper: #dfc99f;
+      --paper-2: #efe0bf;
+      --sand: #b9945f;
+      --sand-soft: #cdb586;
+      --rust: #8f3a22;
+      --rust-dark: #5b2117;
+      --olive: #4f5743;
+      --blue-gray: #6e7b79;
+      --bone: #f8ecd0;
+      --muted: #6d5c42;
+      --line: rgba(31, 22, 12, .26);
+      --line-light: rgba(248, 236, 208, .28);
+      --paper-shadow: 0 28px 80px rgba(5, 4, 3, .28);
+      --panel-shadow: 0 18px 42px rgba(5, 4, 3, .22);
+      --radius: 8px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--night);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(185, 148, 95, .08), transparent 28%),
+        repeating-linear-gradient(90deg, rgba(248, 236, 208, .035) 0 1px, transparent 1px 82px),
+        linear-gradient(180deg, #0d0c09 0%, #17110b 42%, #0d0c09 100%);
+      color: var(--bone);
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      line-height: 1.58;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(248,236,208,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(248,236,208,.026) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,.16));
+      pointer-events: none;
+    }
+
+    a { color: inherit; }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line-light);
+      background: rgba(13, 12, 9, .84);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(248,236,208,.42);
+      border-radius: 7px;
+      background: #1d1711;
+      color: var(--paper-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.36);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      color: rgba(248,236,208,.78);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(248,236,208,.08);
+      color: var(--bone);
+      outline: 1px solid rgba(248,236,208,.2);
+      outline-offset: -1px;
+    }
+
+    .hero {
+      min-height: calc(86svh - 66px);
+      padding: 24px 0 30px;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow,
+    .file-label,
+    .serial,
+    .meta-line,
+    .chip,
+    .small-caps {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #d49d6a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 5.8vw, 78px);
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4.5vw, 58px);
+      color: var(--paper-2);
+      text-wrap: balance;
+    }
+
+    h3 {
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    .lead {
+      max-width: 640px;
+      margin: 18px 0 0;
+      color: rgba(248,236,208,.82);
+      font-size: clamp(18px, 2.2vw, 22px);
+    }
+
+    .notice {
+      max-width: 660px;
+      margin: 18px 0 0;
+      border-left: 3px solid var(--rust);
+      padding: 10px 0 10px 14px;
+      color: rgba(248,236,208,.74);
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 15px;
+      border: 1px solid rgba(248,236,208,.38);
+      border-radius: 7px;
+      background: rgba(248,236,208,.05);
+      color: var(--bone);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .button.primary {
+      border-color: var(--rust);
+      background: var(--rust);
+      color: #fff7e7;
+    }
+
+    .button.dark {
+      border-color: rgba(23, 18, 12, .6);
+      background: var(--ink);
+      color: var(--bone);
+    }
+
+    .button.paper {
+      border-color: var(--line);
+      background: rgba(23, 18, 12, .08);
+      color: var(--ink);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-1px);
+      outline: 1px solid rgba(248,236,208,.3);
+      outline-offset: 2px;
+    }
+
+    .button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 400px;
+      border: 1px solid rgba(248,236,208,.24);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--paper-shadow);
+      background: #1d1711;
+      isolation: isolate;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(13,12,9,.62), rgba(13,12,9,.1) 46%, rgba(13,12,9,.06)),
+        linear-gradient(180deg, transparent 55%, rgba(13,12,9,.5));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .image-stamp {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 2;
+      width: min(330px, calc(100% - 36px));
+      border: 1px solid rgba(248,236,208,.42);
+      background: rgba(13,12,9,.72);
+      padding: 14px;
+      color: var(--bone);
+    }
+
+    .image-stamp strong {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #eab47e;
+    }
+
+    .image-stamp span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(248,236,208,.76);
+      font-size: 14px;
+    }
+
+    .section {
+      position: relative;
+      padding: 68px 0;
+      border-top: 1px solid rgba(248,236,208,.12);
+    }
+
+    .section[id] {
+      scroll-margin-top: 86px;
+    }
+
+    .paper-section {
+      background:
+        linear-gradient(90deg, rgba(82,38,22,.08) 0 1px, transparent 1px 50px),
+        linear-gradient(180deg, var(--paper-2), var(--paper));
+      color: var(--ink);
+    }
+
+    .paper-section h2,
+    .paper-section .section-kicker {
+      color: var(--ink);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(260px, .42fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: rgba(248,236,208,.72);
+      font-size: 17px;
+    }
+
+    .paper-section .section-copy {
+      color: #604f36;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: #d49d6a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .brief-grid,
+    .atlas-grid,
+    .debate-grid,
+    .plan-grid,
+    .faq-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .brief-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .file-card,
+    .pass-card,
+    .debate-card,
+    .plan-card,
+    .faq-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)),
+        rgba(248,236,208,.56);
+      box-shadow: 0 10px 24px rgba(42, 25, 10, .1);
+    }
+
+    .file-card {
+      padding: 18px;
+    }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--rust-dark);
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .file-card p {
+      margin: 10px 0 0;
+      color: #5f4d33;
+    }
+
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(360px, .72fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .quiz-panel,
+    .result-panel {
+      border: 1px solid rgba(248,236,208,.22);
+      border-radius: var(--radius);
+      background: rgba(248,236,208,.08);
+      box-shadow: var(--panel-shadow);
+      padding: 20px;
+    }
+
+    .quiz-panel {
+      min-height: 510px;
+    }
+
+    .progress {
+      height: 7px;
+      margin: 14px 0 18px;
+      background: rgba(248,236,208,.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--rust);
+      transition: width .25s ease;
+    }
+
+    .question-title {
+      min-height: 86px;
+      margin: 0 0 16px;
+      color: var(--bone);
+      font-size: clamp(24px, 3.4vw, 38px);
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      width: 100%;
+      min-height: 62px;
+      border: 1px solid rgba(248,236,208,.22);
+      border-radius: 7px;
+      background: rgba(13,12,9,.34);
+      color: var(--bone);
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .option:hover,
+    .option:focus-visible {
+      border-color: rgba(234,180,126,.72);
+      background: rgba(143,58,34,.26);
+      outline: none;
+    }
+
+    .option strong {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #eab47e;
+    }
+
+    .option span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(248,236,208,.8);
+    }
+
+    .result-panel {
+      position: sticky;
+      top: 86px;
+      color: var(--bone);
+    }
+
+    .pass-card {
+      position: relative;
+      min-height: 412px;
+      padding: 18px;
+      background:
+        linear-gradient(90deg, rgba(23,18,12,.05) 0 1px, transparent 1px 34px),
+        linear-gradient(180deg, #ead8b1, #cab083);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .pass-card::after {
+      content: "PASS";
+      position: absolute;
+      right: -28px;
+      bottom: 6px;
+      color: rgba(91,33,23,.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 96px;
+      font-weight: 900;
+      transform: rotate(-9deg);
+      pointer-events: none;
+    }
+
+    .pass-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(23,18,12,.24);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pass-top strong {
+      display: block;
+      color: var(--rust-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .pass-faction {
+      margin-top: 4px;
+      font-size: 30px;
+      line-height: 1.02;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .seal {
+      width: 74px;
+      height: 74px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(91,33,23,.55);
+      border-radius: 50%;
+      color: var(--rust-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .result-line {
+      margin: 12px 0;
+      color: var(--rust-dark);
+      font-size: 25px;
+      line-height: 1.16;
+      font-weight: 900;
+      text-wrap: balance;
+    }
+
+    .pass-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .pass-field {
+      border-top: 1px solid rgba(23,18,12,.22);
+      padding-top: 8px;
+      min-height: 64px;
+    }
+
+    .pass-field span {
+      display: block;
+      color: #6a4e30;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 850;
+    }
+
+    .pass-field b {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .result-empty {
+      display: grid;
+      min-height: 360px;
+      place-items: center;
+      text-align: center;
+      color: rgba(248,236,208,.72);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .atlas-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dossier-entry {
+      min-height: 410px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(248,236,208,.58);
+      color: var(--ink);
+      box-shadow: 0 12px 26px rgba(42,25,10,.1);
+      overflow: hidden;
+    }
+
+    .dossier-entry header {
+      padding: 15px 16px 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(23,18,12,.06);
+    }
+
+    .dossier-entry h3 {
+      margin-top: 6px;
+      font-size: 26px;
+    }
+
+    .entry-body {
+      display: grid;
+      gap: 0;
+    }
+
+    .entry-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(31,22,12,.16);
+    }
+
+    .entry-row:last-child {
+      border-bottom: 0;
+    }
+
+    .entry-row span {
+      display: block;
+      color: var(--rust-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .entry-row p {
+      margin: 5px 0 0;
+      color: #57442b;
+    }
+
+    .field-route {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .route-step {
+      min-height: 118px;
+      border: 1px solid rgba(248,236,208,.2);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(248,236,208,.06);
+    }
+
+    .route-step strong {
+      display: block;
+      color: #eab47e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .route-step p {
+      margin: 7px 0 0;
+      color: rgba(248,236,208,.76);
+    }
+
+    .debate-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .debate-card {
+      padding: 18px;
+      color: var(--ink);
+    }
+
+    .debate-card h3 {
+      font-size: 24px;
+    }
+
+    .stance-options {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .stance {
+      min-height: 48px;
+      border: 1px solid rgba(31,22,12,.24);
+      border-radius: 7px;
+      background: rgba(255,255,255,.16);
+      color: var(--ink);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .stance:hover,
+    .stance:focus-visible,
+    .stance.active {
+      border-color: var(--rust);
+      background: rgba(143,58,34,.14);
+      outline: none;
+    }
+
+    .bar {
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: rgba(31,22,12,.12);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--rust);
+      transition: width .2s ease;
+    }
+
+    .copy-line {
+      margin-top: 12px;
+      color: #614c31;
+      font-size: 14px;
+    }
+
+    .payment-shell {
+      display: grid;
+      grid-template-columns: minmax(0, .62fr) minmax(320px, .38fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .plan-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .plan-card {
+      padding: 18px;
+      color: var(--ink);
+    }
+
+    .plan-card.featured {
+      border-color: var(--rust);
+      box-shadow: 0 16px 34px rgba(91,33,23,.16);
+    }
+
+    .price {
+      margin: 12px 0 8px;
+      color: var(--rust-dark);
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .price small {
+      font-size: 13px;
+      color: #6c583d;
+      font-weight: 700;
+    }
+
+    .plan-card ul,
+    .boundary-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .plan-card li,
+    .boundary-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #58462d;
+    }
+
+    .plan-card li::before,
+    .boundary-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rust);
+    }
+
+    .checkout-panel {
+      border: 1px solid rgba(248,236,208,.24);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: rgba(248,236,208,.08);
+      box-shadow: var(--panel-shadow);
+    }
+
+    .checkout-panel h3 {
+      color: var(--bone);
+    }
+
+    .checkout-panel p {
+      color: rgba(248,236,208,.76);
+    }
+
+    .checkout-status {
+      min-height: 58px;
+      margin-top: 14px;
+      border: 1px solid rgba(248,236,208,.18);
+      border-radius: 7px;
+      padding: 12px;
+      background: rgba(13,12,9,.34);
+      color: rgba(248,236,208,.78);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-good { color: #d7c48d; }
+    .status-warn { color: #eab47e; }
+
+    .faq-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .faq-card {
+      padding: 18px;
+      color: var(--ink);
+    }
+
+    .faq-card p {
+      margin: 8px 0 0;
+      color: #59472e;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(248,236,208,.12);
+      padding: 28px 0;
+      color: rgba(248,236,208,.64);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      max-width: min(360px, calc(100% - 36px));
+      border: 1px solid rgba(248,236,208,.28);
+      border-radius: 7px;
+      background: rgba(13,12,9,.92);
+      color: var(--bone);
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.3);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .quiz-shell,
+      .payment-shell,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        align-items: start;
+        padding-top: 28px;
+      }
+
+      .hero-visual,
+      .hero-visual img {
+        min-height: 330px;
+      }
+
+      .brief-grid,
+      .atlas-grid,
+      .debate-grid,
+      .plan-grid,
+      .field-route,
+      .faq-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .result-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .nav-inner {
+        min-height: 58px;
+        align-items: center;
+        flex-direction: row;
+        padding: 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 20px 0 22px;
+      }
+
+      h1 {
+        font-size: clamp(36px, 10vw, 46px);
+      }
+
+      .lead {
+        margin-top: 12px;
+        font-size: 16px;
+      }
+
+      .hero .notice {
+        display: none;
+      }
+
+      .actions {
+        margin-top: 16px;
+      }
+
+      .button {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .brief-grid,
+      .atlas-grid,
+      .debate-grid,
+      .plan-grid,
+      .field-route,
+      .faq-grid,
+      .pass-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual,
+      .hero-visual img {
+        min-height: 210px;
+      }
+
+      .question-title {
+        min-height: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Picture Show",
+        "url": "https://pictureshow.online/",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "description": "Picture Show is an unofficial fan-made Dune field dossier with a faction quiz, atlas cards, and debate prompts.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Dossier Preview", "price": "0", "priceCurrency": "USD", "url": "https://pictureshow.online/#quiz" },
+          { "@type": "Offer", "name": "Archivist Pass", "price": "12", "priceCurrency": "USD", "url": "https://pictureshow.online/#pass" }
+        ],
+        "about": [
+          { "@type": "Thing", "name": "Dune fan discussion" },
+          { "@type": "Thing", "name": "Faction quiz" },
+          { "@type": "Thing", "name": "Arrakis worldbuilding" }
+        ],
+        "author": { "@type": "Organization", "name": "Picture Show" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Picture Show official?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Picture Show is an unofficial fan-made interactive archive and does not claim affiliation with rights holders, studios, publishers, cast, or official Dune projects." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Picture Show quiz do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The quiz uses seven value and survival choices to match a visitor with one of six factions: Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the atlas?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The atlas summarizes Arrakis, Caladan, Giedi Prime, the Imperial House, Bene Gesserit, and Fremen through resources, social structure, core conflict, and a discussion question." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Picture Show home">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span>Picture Show</span>
+      </a>
+      <nav class="nav-links" aria-label="Dossier navigation">
+        <a href="#quiz">Quiz</a>
+        <a href="#atlas">Atlas</a>
+        <a href="#debates">Debates</a>
+        <a href="#pass">Pass</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Imperial Field Dossier / File PS-101 / Unofficial fan archive</p>
+          <h1>Picture Show opens the Dune dossier.</h1>
+          <p class="lead">Take a faction clearance test, read the universe as a field report, and leave with sharper arguments about power, spice, prophecy, and survival.</p>
+          <p class="notice">This is not a news site, not an encyclopedia, and not an official Dune property. It is a focused, fan-made page for understanding the setting quickly and starting better conversations.</p>
+          <div class="actions">
+            <a class="button primary" href="#quiz">Start faction test</a>
+            <a class="button" href="#atlas">Open atlas</a>
+            <a class="button" href="#debates">Debate the file</a>
+          </div>
+        </div>
+        <figure class="hero-visual" aria-label="Original imperial field dossier artwork">
+          <img src="assets/imperial-dossier-hero.jpg" width="1600" height="914" alt="An original sand-colored intelligence dossier with map lines, coordinates, and field report markings.">
+          <figcaption class="image-stamp">
+            <strong>Visual source</strong>
+            <span>Original generated artwork, no official movie stills, logos, actors, or protected Dune assets.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section paper-section" aria-labelledby="brief-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">What this picture show does</p>
+            <h2 id="brief-title">A one-page dossier for people who want the world to click.</h2>
+          </div>
+          <p class="section-copy">The page is built around one search intent: a visitor types picture show and lands on a cinematic, interactive Dune fan file that turns confusion into a stance.</p>
+        </div>
+        <div class="brief-grid">
+          <article class="file-card">
+            <div class="file-label"><span>01 / Clearance</span><span>6 factions</span></div>
+            <h3>Find your faction</h3>
+            <p>Seven survival and values questions map you to Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild.</p>
+          </article>
+          <article class="file-card">
+            <div class="file-label"><span>02 / Atlas</span><span>3 minutes</span></div>
+            <h3>Understand the board</h3>
+            <p>Each atlas file explains resource, social structure, core conflict, and one discussion question. No lore dump, no trivia maze.</p>
+          </article>
+          <article class="file-card">
+            <div class="file-label"><span>03 / Argument</span><span>local poll</span></div>
+            <h3>Choose a side</h3>
+            <p>Paul, spice, the Sisterhood, and life on Arrakis are framed as arguments, because the best Dune conversations are never clean.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Faction clearance test</p>
+            <h2 id="quiz-title">Which power would claim you when the desert starts keeping score?</h2>
+          </div>
+          <p class="section-copy">Answer instinctively. The test favors values under pressure over favorite characters, so your result feels like an imperial identity pass rather than a personality sticker.</p>
+        </div>
+
+        <div class="quiz-shell">
+          <section class="quiz-panel" aria-live="polite">
+            <div class="meta-line"><span id="quizStep">Question 1 of 7</span> / survival index</div>
+            <div class="progress" aria-hidden="true"><span id="quizProgress"></span></div>
+            <h3 class="question-title" id="questionTitle"></h3>
+            <div class="options" id="options"></div>
+            <div class="actions">
+              <button class="button" id="backQuestion" type="button">Back</button>
+              <button class="button" id="restartQuiz" type="button">Restart file</button>
+            </div>
+          </section>
+
+          <aside class="result-panel" aria-label="Faction result">
+            <div id="resultEmpty" class="result-empty">
+              <div>
+                <p class="eyebrow">Identity pass pending</p>
+                <p>Complete the questions and Picture Show will issue your faction dossier.</p>
+              </div>
+            </div>
+            <div id="resultCard" class="pass-card" hidden>
+              <div class="pass-top">
+                <div>
+                  <strong>Imperial Transit Identity</strong>
+                  <div class="pass-faction" id="resultFaction">Fremen</div>
+                </div>
+                <div class="seal" id="resultSeal">PS<br>FILE</div>
+              </div>
+              <div class="serial" id="resultSerial">Clearance PS-000</div>
+              <div class="result-line" id="resultLine">You survive where empires collapse.</div>
+              <p id="resultSummary">Result summary appears here.</p>
+              <div class="pass-fields">
+                <div class="pass-field"><span>Doctrine</span><b id="resultDoctrine">Water discipline</b></div>
+                <div class="pass-field"><span>Risk</span><b id="resultRisk">Mistaking prophecy for proof</b></div>
+                <div class="pass-field"><span>Ally signal</span><b id="resultAlly">Keeps promises under scarcity</b></div>
+                <div class="pass-field"><span>Field note</span><b id="resultField">The desert tests loyalty twice.</b></div>
+              </div>
+              <div class="result-actions">
+                <button class="button paper" id="copyResult" type="button">Copy result</button>
+                <button class="button paper" id="restartFromResult" type="button">Retake</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="atlas" class="section paper-section" aria-labelledby="atlas-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Opened atlas / planetary and faction files</p>
+            <h2 id="atlas-title">Six files, four facts each, one argument per file.</h2>
+          </div>
+          <p class="section-copy">Picture Show treats the world like intelligence work: identify what each power controls, how it organizes people, where it is under stress, and what question a fan should ask next.</p>
+        </div>
+
+        <div class="atlas-grid">
+          <article class="dossier-entry">
+            <header><div class="file-label"><span>File A-01</span><span>Planet</span></div><h3>Arrakis</h3></header>
+            <div class="entry-body">
+              <div class="entry-row"><span>Resource</span><p>Spice, desert knowledge, water discipline, and the strategic threat of whoever can interrupt extraction.</p></div>
+              <div class="entry-row"><span>Social structure</span><p>Imperial administrators and off-world harvesters sit on top of a native society shaped by scarcity, secrecy, and ecological patience.</p></div>
+              <div class="entry-row"><span>Core conflict</span><p>The planet is treated as a mine, but its people experience it as home, trap, scripture, and weapon.</p></div>
+              <div class="entry-row"><span>Discussion question</span><p>If a world produces a resource everyone depends on, who gets moral authority over it?</p></div>
+            </div>
+          </article>
+
+          <article class="dossier-entry">
+            <header><div class="file-label"><span>File C-12</span><span>Planet</span></div><h3>Caladan</h3></header>
+            <div class="entry-body">
+              <div class="entry-row"><span>Resource</span><p>Water, memory, legitimacy, military loyalty, and the image of a house that rules by duty rather than terror.</p></div>
+              <div class="entry-row"><span>Social structure</span><p>Atreides authority depends on service bonds, trained officers, and a public idea of honorable leadership.</p></div>
+              <div class="entry-row"><span>Core conflict</span><p>Caladan gives Paul a moral home, but moral memory can become dangerous when carried into conquest.</p></div>
+              <div class="entry-row"><span>Discussion question</span><p>Does a noble origin restrain power, or simply make power easier to trust?</p></div>
+            </div>
+          </article>
+
+          <article class="dossier-entry">
+            <header><div class="file-label"><span>File G-09</span><span>Planet</span></div><h3>Giedi Prime</h3></header>
+            <div class="entry-body">
+              <div class="entry-row"><span>Resource</span><p>Industrial extraction, fear, spectacle, coercion, and the ability to turn cruelty into administrative habit.</p></div>
+              <div class="entry-row"><span>Social structure</span><p>Harkonnen order rewards domination, punishes weakness, and makes public performance part of rule.</p></div>
+              <div class="entry-row"><span>Core conflict</span><p>It is brutally efficient, but the system eats trust until every alliance becomes a temporary bargain.</p></div>
+              <div class="entry-row"><span>Discussion question</span><p>Can fear create stability, or only delay collapse?</p></div>
+            </div>
+          </article>
+
+          <article class="dossier-entry">
+            <header><div class="file-label"><span>File I-77</span><span>Regime</span></div><h3>Imperial House</h3></header>
+            <div class="entry-body">
+              <div class="entry-row"><span>Resource</span><p>Legal authority, elite troops, patronage, marriage politics, and the power to define rebellion.</p></div>
+              <div class="entry-row"><span>Social structure</span><p>The throne survives by balancing houses, guild interests, religious influence, and the economics of spice.</p></div>
+              <div class="entry-row"><span>Core conflict</span><p>The Emperor must look inevitable while fearing every popular leader who looks more legitimate.</p></div>
+              <div class="entry-row"><span>Discussion question</span><p>When an empire preserves order by sabotage, is order still a public good?</p></div>
+            </div>
+          </article>
+
+          <article class="dossier-entry">
+            <header><div class="file-label"><span>File B-06</span><span>Order</span></div><h3>Bene Gesserit</h3></header>
+            <div class="entry-body">
+              <div class="entry-row"><span>Resource</span><p>Training, memory, myth engineering, bloodline planning, political patience, and disciplined perception.</p></div>
+              <div class="entry-row"><span>Social structure</span><p>A sisterhood operating through counsel, marriage, rumor, ritual, and long strategy rather than open rule.</p></div>
+              <div class="entry-row"><span>Core conflict</span><p>They cultivate human possibility while treating individual lives as instruments in a plan.</p></div>
+              <div class="entry-row"><span>Discussion question</span><p>Is manipulation less immoral when it prevents a worse future?</p></div>
+            </div>
+          </article>
+
+          <article class="dossier-entry">
+            <header><div class="file-label"><span>File F-22</span><span>People</span></div><h3>Fremen</h3></header>
+            <div class="entry-body">
+              <div class="entry-row"><span>Resource</span><p>Survival knowledge, community discipline, hidden numbers, faith, ecology, and the patience to outlast occupiers.</p></div>
+              <div class="entry-row"><span>Social structure</span><p>Sietch life turns water, honor, and usefulness into a political system built for scarcity.</p></div>
+              <div class="entry-row"><span>Core conflict</span><p>The Fremen are not merely waiting to be saved; they are also vulnerable to anyone who can wear prophecy well.</p></div>
+              <div class="entry-row"><span>Discussion question</span><p>If liberation arrives through a messiah figure, who owns the victory afterward?</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="route-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Three-minute route</p>
+            <h2 id="route-title">If you only have one scene break, read the board this way.</h2>
+          </div>
+          <p class="section-copy">This is the fast mental model for viewers who understood the mood but not the machinery.</p>
+        </div>
+        <div class="field-route">
+          <div class="route-step"><strong>01 / Spice</strong><p>Spice is not a MacGuffin. It is energy, travel, prophecy, addiction, money, leverage, and empire in one substance.</p></div>
+          <div class="route-step"><strong>02 / Houses</strong><p>Great houses are less like families and more like governments with armies, myths, debts, and public brands.</p></div>
+          <div class="route-step"><strong>03 / Prophecy</strong><p>Belief can be planted, inherited, sincerely felt, and politically exploited at the same time.</p></div>
+          <div class="route-step"><strong>04 / Arrakis</strong><p>The desert is not just a setting. It is the only institution in the story that every faction underestimates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="debates" class="section paper-section" aria-labelledby="debate-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Argument room / local vote file</p>
+            <h2 id="debate-title">Pick a side, then make the side uncomfortable.</h2>
+          </div>
+          <p class="section-copy">Votes are stored only in this browser for preview. They are meant to help groups start discussion, not claim global consensus.</p>
+        </div>
+        <div class="debate-grid" id="debateGrid"></div>
+      </div>
+    </section>
+
+    <section id="pass" class="section" aria-labelledby="pass-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Supporter pass / checkout boundary</p>
+            <h2 id="pass-title">Free archive first. Paid extras only unlock original export conveniences.</h2>
+          </div>
+          <p class="section-copy">The core Picture Show quiz, atlas, and debate prompts stay free. Optional paid passes are for original printable templates and maintenance support, not official Dune media or rights-restricted assets.</p>
+        </div>
+        <div class="payment-shell">
+          <div class="plan-grid">
+            <article class="plan-card">
+              <div class="file-label"><span>Preview</span><span>Free</span></div>
+              <h3>Open Dossier</h3>
+              <div class="price">$0 <small>/ always</small></div>
+              <ul>
+                <li>Faction quiz result pass in-browser</li>
+                <li>Six atlas entries and four debate rooms</li>
+                <li>Copyable result and prompts</li>
+              </ul>
+            </article>
+            <article class="plan-card featured">
+              <div class="file-label"><span>Support</span><span>One-time</span></div>
+              <h3>Archivist Pass</h3>
+              <div class="price">$12 <small>one-time</small></div>
+              <ul>
+                <li>Original printable dossier template when payment is configured</li>
+                <li>Saved local pass styling and export-ready copy</li>
+                <li>Supports non-official archive maintenance</li>
+              </ul>
+            </article>
+            <article class="plan-card">
+              <div class="file-label"><span>Group</span><span>One-time</span></div>
+              <h3>Screening Kit</h3>
+              <div class="price">$29 <small>one-time</small></div>
+              <ul>
+                <li>Discussion facilitator prompts</li>
+                <li>Faction table worksheet concept</li>
+                <li>Designed for watch-party debriefs</li>
+              </ul>
+            </article>
+          </div>
+          <aside class="checkout-panel">
+            <h3>Checkout readiness</h3>
+            <p>Payment starts at this domain's Worker endpoint. The Worker creates a PayPal order only when PayPal secrets and Turnstile are configured in Cloudflare.</p>
+            <ul class="boundary-list">
+              <li>PayPal provider: planned through <code>/api/checkout</code></li>
+              <li>Turnstile: required before paid checkout starts</li>
+              <li>Paid gate: export extras remain preview-only until verified</li>
+              <li>Secrets: environment variables only, never in HTML</li>
+            </ul>
+            <div class="actions">
+              <button class="button primary" id="checkoutButton" type="button">Start PayPal checkout</button>
+              <button class="button" id="runtimeButton" type="button">Check runtime</button>
+            </div>
+            <div class="checkout-status" id="checkoutStatus">Runtime status has not been checked yet.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section paper-section" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">FAQ / citation-ready notes</p>
+            <h2 id="faq-title">Clear answers before the next argument starts.</h2>
+          </div>
+          <p class="section-copy">Updated July 5, 2026. Method: fan-focused interpretation of setting dynamics, written without official media assets or affiliation claims.</p>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-card">
+            <h3>Is Picture Show official?</h3>
+            <p>No. Picture Show is an unofficial fan-made project. It does not claim endorsement, partnership, or authorization from rights holders, studios, publishers, or official Dune projects.</p>
+          </article>
+          <article class="faq-card">
+            <h3>What does the quiz measure?</h3>
+            <p>It measures preferred survival logic: community discipline, honorable command, coercive control, hidden influence, imperial order, or navigational avoidance of risk.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Is Paul a savior or a dangerous conqueror?</h3>
+            <p>The dossier frames Paul as a deliberately unstable question. He can be read as protector, product of manipulation, charismatic threat, and warning about messianic politics.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Who should own spice?</h3>
+            <p>The page offers three serious claims: local sovereignty, imperial stability, and universal dependence. The conflict matters because each answer creates a different kind of injustice.</p>
+          </article>
+          <article class="faq-card">
+            <h3>Why make this a dossier?</h3>
+            <p>Dune is about information asymmetry. A field dossier format lets the page show power, uncertainty, and classification rather than turning the world into a flat glossary.</p>
+          </article>
+          <article class="faq-card">
+            <h3>What is excluded?</h3>
+            <p>No official screenshots, logos, actor likenesses, copied copy, fake endorsements, or claims that fan interpretations are canon. The page is a discussion tool, not a canon authority.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>Picture Show is an unofficial fan archive. Dune and related names belong to their respective rights holders. Contact: support@aigeamy.com.</div>
+      <div class="serial">Canonical: pictureshow.online</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const factions = {
+        fremen: {
+          name: 'Fremen',
+          seal: 'FR',
+          line: 'You survive where empires collapse.',
+          summary: 'You trust discipline, local knowledge, and promises proven under scarcity. You do not confuse comfort with strength.',
+          doctrine: 'Scarcity becomes law',
+          risk: 'Letting prophecy speak for people',
+          ally: 'Keeps water and word',
+          field: 'The desert tests loyalty twice.'
+        },
+        atreides: {
+          name: 'Atreides',
+          seal: 'AT',
+          line: 'Honor is a weapon when power forgets restraint.',
+          summary: 'You lead by duty, reputation, and loyalty. You prefer a risky moral stand to a clean tactical betrayal.',
+          doctrine: 'Legitimacy through service',
+          risk: 'Trusting honor to stop an ambush',
+          ally: 'Turns command into protection',
+          field: 'A banner can shelter or blind.'
+        },
+        harkonnen: {
+          name: 'Harkonnen',
+          seal: 'HK',
+          line: 'You take the room before the room takes you.',
+          summary: 'You see systems as pressure points. Control, leverage, and fear look ugly to you, but rarely unclear.',
+          doctrine: 'Dominance before debate',
+          risk: 'Every ally becomes temporary',
+          ally: 'Knows the cost of weakness',
+          field: 'Efficiency without trust leaks blood.'
+        },
+        bene: {
+          name: 'Bene Gesserit',
+          seal: 'BG',
+          line: 'You win before the room knows a game began.',
+          summary: 'You notice incentives, language, memory, and myth. Your patience can look like wisdom or manipulation depending on who pays.',
+          doctrine: 'Control the premise',
+          risk: 'Treating lives as instruments',
+          ally: 'Reads the silence first',
+          field: 'A plan can be correct and still cruel.'
+        },
+        imperial: {
+          name: 'Imperial House',
+          seal: 'IH',
+          line: 'Order is the most expensive kind of peace.',
+          summary: 'You think in systems, legitimacy, succession, and public stability. You fear charismatic rivals because crowds rewrite law quickly.',
+          doctrine: 'Balance every throne threat',
+          risk: 'Calling sabotage governance',
+          ally: 'Keeps institutions intact',
+          field: 'The center survives by making edges compete.'
+        },
+        guild: {
+          name: 'Spacing Guild',
+          seal: 'SG',
+          line: 'The shortest path is the one no one sees.',
+          summary: 'You avoid heroic exposure. You prefer routes, timing, information advantage, and the kind of neutrality that keeps trade alive.',
+          doctrine: 'Navigate around certainty',
+          risk: 'Neutrality becoming dependence',
+          ally: 'Finds exits before entry',
+          field: 'Distance is power when everyone else marches.'
+        }
+      };
+
+      const questions = [
+        {
+          text: 'A new governor arrives on Arrakis. Your first move is to:',
+          options: [
+            { tag: 'Water audit', text: 'Learn who controls water, routes, and silence before speaking.', scores: { fremen: 3, guild: 1 } },
+            { tag: 'Loyalty roll', text: 'Secure the people who depend on your name and make protection visible.', scores: { atreides: 3, imperial: 1 } },
+            { tag: 'Pressure test', text: 'Find the weak official and make an example before rivals gather courage.', scores: { harkonnen: 3 } },
+            { tag: 'Whisper map', text: 'Listen for myths, marriages, fears, and words people repeat too carefully.', scores: { bene: 3, imperial: 1 } }
+          ]
+        },
+        {
+          text: 'A prophecy helps your side win support. What bothers you most?',
+          options: [
+            { tag: 'Agency', text: 'A people may trade their future for a symbol that speaks over them.', scores: { fremen: 2, atreides: 1 } },
+            { tag: 'Utility', text: 'Nothing bothers you if the myth produces order and obedience.', scores: { bene: 2, imperial: 1 } },
+            { tag: 'Control', text: 'You dislike any story you did not plant or cannot punish.', scores: { harkonnen: 3 } },
+            { tag: 'Transit risk', text: 'Mass belief creates unpredictable movement, and movement breaks routes.', scores: { guild: 3 } }
+          ]
+        },
+        {
+          text: 'A rival house offers a profitable alliance with obvious moral rot. You:',
+          options: [
+            { tag: 'Refuse cleanly', text: 'Decline, then prepare for retaliation because corruption hates witnesses.', scores: { atreides: 3 } },
+            { tag: 'Use and discard', text: 'Accept long enough to learn the pressure points, then turn them.', scores: { harkonnen: 2, bene: 1 } },
+            { tag: 'Bind legally', text: 'Turn the bargain into a public framework with penalties and witnesses.', scores: { imperial: 3 } },
+            { tag: 'Route away', text: 'Keep distance, preserve optionality, and profit from neither side winning fully.', scores: { guild: 3, fremen: 1 } }
+          ]
+        },
+        {
+          text: 'Your group is trapped in the desert with limited supplies. The best leader is the one who:',
+          options: [
+            { tag: 'Rations hard', text: 'Sets strict rules everyone follows, including themselves.', scores: { fremen: 3, atreides: 1 } },
+            { tag: 'Keeps morale', text: 'Turns fear into a shared promise and gives people a reason to hold formation.', scores: { atreides: 3 } },
+            { tag: 'Cuts losses', text: 'Identifies who matters to survival and stops pretending every life has equal tactical value.', scores: { harkonnen: 2, imperial: 1 } },
+            { tag: 'Sees patterns', text: 'Reads behavior, predicts panic, and quietly moves people before they know why.', scores: { bene: 2, guild: 1 } }
+          ]
+        },
+        {
+          text: 'Spice should belong primarily to:',
+          options: [
+            { tag: 'The local world', text: 'The people who live with the cost of extraction.', scores: { fremen: 3, atreides: 1 } },
+            { tag: 'The throne', text: 'A central authority able to prevent interstellar collapse.', scores: { imperial: 3 } },
+            { tag: 'Whoever can hold it', text: 'Ownership is a story told after force decides the inventory.', scores: { harkonnen: 3 } },
+            { tag: 'The network', text: 'No single faction. Transit and supply must remain navigable.', scores: { guild: 3, bene: 1 } }
+          ]
+        },
+        {
+          text: 'Your most trusted weapon is:',
+          options: [
+            { tag: 'Oath', text: 'The public promise people can measure you against.', scores: { atreides: 3 } },
+            { tag: 'Scarcity', text: 'The discipline learned when waste means death.', scores: { fremen: 3 } },
+            { tag: 'Fear', text: 'The memory of consequence arriving faster than mercy.', scores: { harkonnen: 3 } },
+            { tag: 'Training', text: 'Control of breath, voice, timing, and the story beneath the story.', scores: { bene: 3, guild: 1 } }
+          ]
+        },
+        {
+          text: 'If you were born on Arrakis, you would most likely join:',
+          options: [
+            { tag: 'Sietch', text: 'The hidden community that knows the planet better than any empire.', scores: { fremen: 4 } },
+            { tag: 'House service', text: 'A commander whose honor might shield ordinary people.', scores: { atreides: 3, imperial: 1 } },
+            { tag: 'Court shadows', text: 'The invisible network that shapes outcomes without standing in front.', scores: { bene: 3, guild: 1 } },
+            { tag: 'Power ladder', text: 'The side with enough force to survive the next regime change.', scores: { harkonnen: 2, imperial: 2 } }
+          ]
+        }
+      ];
+
+      const debateData = [
+        {
+          id: 'paul',
+          question: 'Paul is best read as:',
+          prompt: 'Paul is a savior, a dangerous conqueror, both, or neither?',
+          stances: ['A liberator shaped by impossible pressure', 'A dangerous conqueror with holy language', 'Both at once, which is the point']
+        },
+        {
+          id: 'spice',
+          question: 'Spice should belong to:',
+          prompt: 'Should spice belong to Arrakis, the Empire, or all humanity?',
+          stances: ['The people of Arrakis', 'The imperial system that keeps order', 'All humanity through shared stewardship']
+        },
+        {
+          id: 'bene',
+          question: 'The Bene Gesserit are:',
+          prompt: 'Are the Bene Gesserit wise guardians or elite manipulators?',
+          stances: ['Wise long-term guardians', 'Elite manipulators with good branding', 'A necessary danger']
+        },
+        {
+          id: 'birth',
+          question: 'Born on Arrakis, you would join:',
+          prompt: 'If you were born on Arrakis, who would you join and why?',
+          stances: ['Fremen', 'Atreides service', 'Bene Gesserit or Guild networks', 'Whoever keeps me alive']
+        }
+      ];
+
+      const state = {
+        index: 0,
+        history: [],
+        scores: Object.fromEntries(Object.keys(factions).map((key) => [key, 0])),
+        result: null
+      };
+
+      const questionTitle = document.getElementById('questionTitle');
+      const options = document.getElementById('options');
+      const quizStep = document.getElementById('quizStep');
+      const quizProgress = document.getElementById('quizProgress');
+      const resultEmpty = document.getElementById('resultEmpty');
+      const resultCard = document.getElementById('resultCard');
+      const backQuestion = document.getElementById('backQuestion');
+      const restartQuiz = document.getElementById('restartQuiz');
+      const restartFromResult = document.getElementById('restartFromResult');
+      const copyResult = document.getElementById('copyResult');
+      const toast = document.getElementById('toast');
+      const checkoutButton = document.getElementById('checkoutButton');
+      const runtimeButton = document.getElementById('runtimeButton');
+      const checkoutStatus = document.getElementById('checkoutStatus');
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('visible');
+        window.clearTimeout(showToast.timer);
+        showToast.timer = window.setTimeout(() => toast.classList.remove('visible'), 2400);
+      }
+
+      function renderQuestion() {
+        const current = questions[state.index];
+        quizStep.textContent = 'Question ' + Math.min(state.index + 1, questions.length) + ' of ' + questions.length;
+        quizProgress.style.width = String((state.index / questions.length) * 100) + '%';
+        backQuestion.disabled = state.history.length === 0;
+        questionTitle.textContent = current.text;
+        options.innerHTML = '';
+
+        current.options.forEach((option) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'option';
+          button.innerHTML = '<strong>' + option.tag + '</strong><span>' + option.text + '</span>';
+          button.addEventListener('click', () => chooseOption(option));
+          options.append(button);
+        });
+      }
+
+      function chooseOption(option) {
+        state.history.push({ index: state.index, option });
+        Object.entries(option.scores).forEach(([key, value]) => {
+          state.scores[key] += value;
+        });
+
+        if (state.index >= questions.length - 1) {
+          finishQuiz();
+          return;
+        }
+
+        state.index += 1;
+        renderQuestion();
+      }
+
+      function finishQuiz() {
+        quizProgress.style.width = '100%';
+        const ordered = Object.entries(state.scores).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        state.result = ordered[0][0];
+        renderResult(state.result);
+        document.getElementById('resultCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function renderResult(key) {
+        const result = factions[key];
+        const serial = 'Clearance PS-' + String(Math.floor(100 + Math.random() * 899));
+        resultEmpty.hidden = true;
+        resultCard.hidden = false;
+        document.getElementById('resultFaction').textContent = result.name;
+        document.getElementById('resultSeal').innerHTML = result.seal + '<br>FILE';
+        document.getElementById('resultSerial').textContent = serial;
+        document.getElementById('resultLine').textContent = result.line;
+        document.getElementById('resultSummary').textContent = result.summary;
+        document.getElementById('resultDoctrine').textContent = result.doctrine;
+        document.getElementById('resultRisk').textContent = result.risk;
+        document.getElementById('resultAlly').textContent = result.ally;
+        document.getElementById('resultField').textContent = result.field;
+      }
+
+      function resetQuiz() {
+        state.index = 0;
+        state.history = [];
+        state.scores = Object.fromEntries(Object.keys(factions).map((key) => [key, 0]));
+        state.result = null;
+        resultEmpty.hidden = false;
+        resultCard.hidden = true;
+        renderQuestion();
+      }
+
+      backQuestion.addEventListener('click', () => {
+        const last = state.history.pop();
+        if (!last) return;
+        Object.entries(last.option.scores).forEach(([key, value]) => {
+          state.scores[key] -= value;
+        });
+        state.index = last.index;
+        resultEmpty.hidden = false;
+        resultCard.hidden = true;
+        renderQuestion();
+      });
+
+      restartQuiz.addEventListener('click', resetQuiz);
+      restartFromResult.addEventListener('click', resetQuiz);
+
+      copyResult.addEventListener('click', async () => {
+        if (!state.result) return;
+        const result = factions[state.result];
+        const text = 'Picture Show assigned me to ' + result.name + ': "' + result.line + '" https://pictureshow.online/';
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Result copied to clipboard.');
+        } catch {
+          showToast(text);
+        }
+      });
+
+      function debateStore() {
+        try {
+          return JSON.parse(localStorage.getItem('pictureShowDebates') || '{}');
+        } catch {
+          return {};
+        }
+      }
+
+      function saveDebateStore(data) {
+        try {
+          localStorage.setItem('pictureShowDebates', JSON.stringify(data));
+        } catch {}
+      }
+
+      function renderDebates() {
+        const grid = document.getElementById('debateGrid');
+        const data = debateStore();
+        grid.innerHTML = '';
+
+        debateData.forEach((debate) => {
+          const record = data[debate.id] || { selected: '', counts: debate.stances.map(() => 0) };
+          const total = record.counts.reduce((sum, count) => sum + count, 0) || 1;
+          const article = document.createElement('article');
+          article.className = 'debate-card';
+          article.innerHTML = '<div class="file-label"><span>Debate file</span><span>' + debate.id + '</span></div><h3>' + debate.question + '</h3><p class="copy-line">' + debate.prompt + '</p><div class="stance-options"></div><button class="button paper" type="button">Copy prompt</button>';
+          const stanceWrap = article.querySelector('.stance-options');
+
+          debate.stances.forEach((stance, index) => {
+            const pct = Math.round((record.counts[index] / total) * 100);
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'stance' + (record.selected === stance ? ' active' : '');
+            button.innerHTML = '<strong>' + stance + '</strong><div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div><small>' + pct + '% local file share</small>';
+            button.addEventListener('click', () => {
+              const next = debateStore();
+              const nextRecord = next[debate.id] || { selected: '', counts: debate.stances.map(() => 0) };
+              if (nextRecord.selected) {
+                const previousIndex = debate.stances.indexOf(nextRecord.selected);
+                if (previousIndex >= 0) nextRecord.counts[previousIndex] = Math.max(0, nextRecord.counts[previousIndex] - 1);
+              }
+              nextRecord.selected = stance;
+              nextRecord.counts[index] += 1;
+              next[debate.id] = nextRecord;
+              saveDebateStore(next);
+              renderDebates();
+            });
+            stanceWrap.append(button);
+          });
+
+          article.querySelector('button.button').addEventListener('click', async () => {
+            const text = 'Picture Show debate: ' + debate.prompt + ' My position: ';
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast('Debate prompt copied.');
+            } catch {
+              showToast(text);
+            }
+          });
+
+          grid.append(article);
+        });
+      }
+
+      async function checkRuntime() {
+        checkoutStatus.textContent = 'Checking Worker runtime...';
+        checkoutStatus.className = 'checkout-status';
+        try {
+          const response = await fetch('/api/runtime', { headers: { Accept: 'application/json' } });
+          const data = await response.json();
+          if (!response.ok || !data.ok) throw new Error(data.error || 'Runtime check failed.');
+          const pieces = [
+            'Worker reachable: yes',
+            'Payment provider: ' + data.paymentProvider,
+            'PayPal configured: ' + (data.paymentConfigured ? 'yes' : 'no'),
+            'Turnstile configured: ' + (data.turnstileConfigured ? 'yes' : 'no')
+          ];
+          checkoutStatus.textContent = pieces.join(' / ');
+          checkoutStatus.classList.add(data.paymentConfigured && data.turnstileConfigured ? 'status-good' : 'status-warn');
+          return data;
+        } catch (error) {
+          checkoutStatus.textContent = 'Runtime unavailable in this preview. Local static HTML still works; Worker checkout requires Cloudflare runtime.';
+          checkoutStatus.classList.add('status-warn');
+          return null;
+        }
+      }
+
+      runtimeButton.addEventListener('click', checkRuntime);
+
+      checkoutButton.addEventListener('click', async () => {
+        checkoutButton.disabled = true;
+        checkoutStatus.textContent = 'Preparing PayPal checkout through /api/checkout...';
+        checkoutStatus.className = 'checkout-status';
+        try {
+          const response = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ plan: 'archivist', turnstileToken: '' })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (data.approvalUrl && /^https:\/\/([^/]+\.)?paypal\.com\//i.test(data.approvalUrl)) {
+            location.href = data.approvalUrl;
+            return;
+          }
+          throw new Error(data.error || 'PayPal checkout is not available.');
+        } catch (error) {
+          checkoutStatus.textContent = error.message + ' This is the correct unpaid preview boundary until PayPal secrets and Turnstile are configured.';
+          checkoutStatus.classList.add('status-warn');
+          checkoutButton.disabled = false;
+        }
+      });
+
+      renderQuestion();
+      renderDebates();
+    })();
+  </script>
+</body>
+</html>
