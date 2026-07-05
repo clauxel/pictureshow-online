@@ -1,13 +1,13 @@
 # Picture Show
 
-Picture Show is an unofficial fan-made Dune interactive field dossier for `pictureshow.online`.
+Picture Show is an unofficial fan-made Dune faction quiz for `pictureshow.online`.
 
 It includes:
 
 - A seven-question faction quiz for Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, and Spacing Guild.
-- A six-card field atlas for Arrakis, Caladan, Giedi Prime, Imperial House, Bene Gesserit, and Fremen.
-- Local discussion prompts for Paul, spice ownership, Bene Gesserit influence, and Arrakis identity.
-- A PayPal/Cloudflare Worker checkout boundary for optional original export templates.
+- A concise six-card power map for Arrakis, Atreides, Harkonnen, Imperial House, Bene Gesserit, and Fremen.
+- Copyable discussion prompts for Paul, spice ownership, Bene Gesserit influence, and Arrakis identity.
+- A bright, minimal, high-contrast UI that keeps the page focused on the fan experience.
 
 Important boundary: this project is unofficial and does not claim affiliation, endorsement, or authorization from Dune rights holders, studios, publishers, cast, or official projects.
 
@@ -21,18 +21,12 @@ Open `http://127.0.0.1:8799/`.
 
 ## Cloudflare Worker
 
-The Worker exposes:
+The Worker can serve the static page and lightweight API routes used by earlier deployment work:
 
 - `/api/runtime`
-- `/api/checkout`
 - `/api/analytics`
 
-Required production secrets:
-
-- `PAYPAL_CLIENT_ID`
-- `PAYPAL_CLIENT_SECRET`
-- `PAYPAL_ENV`
-- `TURNSTILE_SECRET_KEY`
+The current public page is a static interaction-first experience and does not expose paid controls.
 
 Optional durable analytics binding:
 
@@ -51,7 +45,7 @@ The custom domain has been configured through Cloudflare and Spaceship API autom
 - Latest Worker deploy: `39fabe13-44c2-42c8-8d15-05b9491b8cc6`.
 - Production HTTPS: live on `https://pictureshow.online/` and `https://www.pictureshow.online/`.
 
-Production acceptance is still `production_pending` for the optional payment/Turnstile secrets, D1 analytics binding, and search submission checks. The public dossier homepage and SEO files are live on the custom domain.
+Production acceptance is still `production_pending` for the optional D1 analytics binding and search submission checks. The public homepage and SEO assets are live on the custom domain.
 
 Use these scripts:
 
