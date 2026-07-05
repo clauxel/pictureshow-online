@@ -49,8 +49,9 @@ The custom domain has been configured through Cloudflare and Spaceship API autom
 - Apex/www DNS: proxied Cloudflare A records.
 - Worker routes: `pictureshow.online/*` and `www.pictureshow.online/*`.
 - Latest Worker deploy: `39fabe13-44c2-42c8-8d15-05b9491b8cc6`.
+- Production HTTPS: live on `https://pictureshow.online/` and `https://www.pictureshow.online/`.
 
-Production status is `production_pending` until Cloudflare Universal SSL finishes validation and apex/www HTTPS return live 200/redirect checks.
+Production acceptance is still `production_pending` for the optional payment/Turnstile secrets, D1 analytics binding, and search submission checks. The public dossier homepage and SEO files are live on the custom domain.
 
 Use these scripts:
 
