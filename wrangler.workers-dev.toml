@@ -1,0 +1,18 @@
+name = "pictureshow-online"
+main = "worker.js"
+compatibility_date = "2026-07-05"
+workers_dev = true
+
+[vars]
+APP_ORIGIN = "https://pictureshow.online"
+CANONICAL_HOST = "pictureshow.online"
+PAYPAL_ENV = "sandbox"
+TURNSTILE_SITE_KEY = "configure-in-cloudflare"
+
+[assets]
+directory = "public"
+binding = "SITE_ASSETS"
+not_found_handling = "none"
+run_worker_first = [
+  "/*"
+]

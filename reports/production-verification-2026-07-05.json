@@ -1,0 +1,81 @@
+{
+  "site": "pictureshow.online",
+  "brand": "Picture Show",
+  "checkedAt": "2026-07-05T07:41:03Z",
+  "status": "production_blocked",
+  "workersDev": {
+    "status": "published",
+    "url": "https://pictureshow-online.yangdengkui01.workers.dev",
+    "versionId": "3de08710-acbe-4b3d-9ab9-bcb1b893be6a",
+    "homepage": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "evidence": [
+        "title contains Picture Show",
+        "one H1: Picture Show opens the Dune dossier.",
+        "canonical points to https://pictureshow.online/",
+        "hero asset reference present",
+        "WebApplication and FAQPage JSON-LD present"
+      ]
+    },
+    "assets": {
+      "heroJpeg": 200,
+      "robotsTxt": 200,
+      "sitemapXml": 200,
+      "llmsTxt": 200
+    },
+    "runtime": {
+      "apiRuntime": 200,
+      "paymentConfigured": false,
+      "turnstileConfigured": false
+    },
+    "checkout": {
+      "apiCheckoutPost": 503,
+      "expectedBoundary": "PayPal checkout is not configured until PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_ENV, and TURNSTILE_SECRET_KEY are set."
+    },
+    "browserLive": {
+      "url": "https://pictureshow-online.yangdengkui01.workers.dev/",
+      "title": "Picture Show | Dune Imperial Field Dossier Quiz and Atlas",
+      "screenshot": "reports/workers-dev-live.png",
+      "domEvaluate": "timed_out_twice; fallback evidence is screenshot plus HTTP HTML/resource/API checks"
+    }
+  },
+  "customDomain": {
+    "status": "blocked_with_evidence",
+    "wranglerDeploy": {
+      "command": "npm run deploy",
+      "result": "failed",
+      "cloudflareApiCode": 10083,
+      "reason": "The zone pictureshow.online does not exist on the current Cloudflare account."
+    },
+    "dns": {
+      "nameservers": [
+        "launch1.spaceship.net.",
+        "launch2.spaceship.net."
+      ],
+      "wwwARecord": "NXDOMAIN"
+    },
+    "http": {
+      "apex": 200,
+      "observedPage": "Spaceship Parking Page"
+    },
+    "https": {
+      "apex": "SSL_ERROR_SYSCALL",
+      "www": "SSL_ERROR_SYSCALL"
+    }
+  },
+  "git": {
+    "localCommitReady": true,
+    "remote": "missing",
+    "githubCli": "missing"
+  },
+  "blockedItems": [
+    "Add or transfer pictureshow.online into the target Cloudflare account, then bind apex and www routes.",
+    "Move nameservers or DNS records away from the current Spaceship parking setup.",
+    "Configure PayPal and Turnstile Worker secrets before live checkout can start.",
+    "Create and bind D1 analytics/order storage if production analytics is required.",
+    "Push to a remote GitHub repository and create the public docs repo when remote credentials/tooling are available.",
+    "Submit sitemap to GSC/Bing/IndexNow after the canonical custom domain is live over HTTPS."
+  ],
+  "nextAutomatedAction": "After the Cloudflare zone and DNS are corrected, rerun npm run deploy, then verify https://pictureshow.online/, https://www.pictureshow.online/, /api/runtime, /api/checkout, /robots.txt, /sitemap.xml, and /llms.txt."
+}

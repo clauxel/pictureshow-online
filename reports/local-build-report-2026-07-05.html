@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="report-center-title" content="pictureshow.online 流量词首页建设">
   <meta name="report-center-kind" content="SEO/GEO 雷达">
-  <meta name="report-center-description" content="使用流量词首页建设 Skill，为 pictureshow.online 构建 picture show 单页互动档案站：首页内 Dune 阵营 Quiz、Atlas、Debates、PayPal/Worker 边界、SEO/GEO 和本地浏览器验收。">
+  <meta name="report-center-description" content="使用流量词首页建设 Skill，为 pictureshow.online 构建 picture show 单页互动档案站，并按发布 Skill 执行 workers.dev 发布、自定义域名部署尝试、DNS/HTTPS/API/SEO 文件检查和阻塞记录。">
   <meta name="report-center-date" content="2026-07-05">
   <title>pictureshow.online 流量词首页建设 - 2026-07-05</title>
   <style>
@@ -20,7 +20,7 @@
 <main>
   <header>
     <h1>pictureshow.online 流量词首页建设</h1>
-    <p class="meta">生成时间：2026-07-05 · 使用 Skill：<code>traffic-keyword-homepage-skill</code> · 域名：<code>pictureshow.online</code> · 最终状态：<span class="pill ok">local_homepage_complete</span> / <span class="pill warn">production_pending</span></p>
+    <p class="meta">生成时间：2026-07-05 · 使用 Skill：<code>traffic-keyword-homepage-skill</code> + <code>open-source-code-website-build-skill</code> 发布清单 · 域名：<code>pictureshow.online</code> · 最终状态：<span class="pill ok">workers_dev_published</span> / <span class="pill blocked">production_blocked</span></p>
     <p>本轮按 6 项输入构建一个纯手写单页首页：品牌词 <code>picture show</code>、流量词 <code>picture show</code>、关键词 <code>picture show</code>、域名 <code>pictureshow.online</code>、参考网站 Awwwards 的 <a href="https://www.awwwards.com/sites/once-upon-a-time-in-hollywood" target="_blank" rel="noopener">Once Upon a Time in Hollywood</a>、主功能为非官方 Dune 影迷互动档案页。</p>
   </header>
 
@@ -96,12 +96,30 @@
   </section>
 
   <section>
+    <h2>发布检查</h2>
+    <table>
+      <thead><tr><th>检查项</th><th>状态</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>workers.dev 发布</td><td><span class="pill ok">published</span></td><td><code>npm run deploy:workers-dev</code> 成功，线上地址：<code>https://pictureshow-online.yangdengkui01.workers.dev</code>，当前版本 ID：<code>3de08710-acbe-4b3d-9ab9-bcb1b893be6a</code>。</td></tr>
+        <tr><td>workers.dev 首页</td><td><span class="pill ok">pass</span></td><td>跟随跳转后返回 HTTP 200，<code>content-type:text/html; charset=utf-8</code>；页面包含 title、唯一 H1、canonical、hero asset、WebApplication/FAQPage JSON-LD。</td></tr>
+        <tr><td>workers.dev SEO 文件</td><td><span class="pill ok">pass</span></td><td><code>/robots.txt</code>、<code>/sitemap.xml</code>、<code>/llms.txt</code> 均返回 200；hero JPEG 返回 200。</td></tr>
+        <tr><td>workers.dev API</td><td><span class="pill ok">pass with expected payment boundary</span></td><td><code>/api/runtime</code> 返回 200；<code>/api/checkout</code> POST 返回 503，原因是 PayPal/Turnstile 生产 secrets 未配置，未伪造购买成功。</td></tr>
+        <tr><td>正式 Cloudflare route</td><td><span class="pill blocked">blocked_with_evidence</span></td><td><code>npm run deploy</code> 已尝试；Cloudflare API 返回 code <code>10083</code>：当前账号不存在 <code>pictureshow.online</code> zone，因此无法绑定 apex/www routes。</td></tr>
+        <tr><td>公共 DNS / HTTPS</td><td><span class="pill blocked">blocked_with_evidence</span></td><td>DNS-over-HTTPS 显示 NS 仍为 <code>launch1.spaceship.net.</code>、<code>launch2.spaceship.net.</code>；<code>www.pictureshow.online</code> A 记录 NXDOMAIN；apex HTTP 为 Spaceship Parking Page；apex/www HTTPS 均失败。</td></tr>
+        <tr><td>GitHub push / docs repo</td><td><span class="pill blocked">blocked_with_evidence</span></td><td>本地 git 已初始化并准备提交；当前项目无 remote，系统未安装 <code>gh</code> CLI，因此无法自动创建/推送 GitHub 源码仓库或独立公开 docs repo。</td></tr>
+        <tr><td>GSC / Bing / IndexNow</td><td><span class="pill blocked">blocked_dependency_live_https</span></td><td>canonical 自定义域名尚未 HTTPS live，不能提交仍指向停车页的 sitemap。待 <code>https://pictureshow.online/</code> 和 <code>https://www.pictureshow.online/</code> live 后恢复。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
     <h2>截图</h2>
     <div class="shots">
       <figure><img src="assets/pictureshow-online-traffic-keyword-homepage-2026-07-05/desktop-hero-fixed.png" alt="Picture Show desktop hero verification screenshot"><figcaption class="note">桌面首屏：CTA 可见、下一段露出。</figcaption></figure>
       <figure><img src="assets/pictureshow-online-traffic-keyword-homepage-2026-07-05/mobile-hero.png" alt="Picture Show mobile hero verification screenshot"><figcaption class="note">手机首屏：无水平溢出，主图和按钮可见。</figcaption></figure>
       <figure><img src="assets/pictureshow-online-traffic-keyword-homepage-2026-07-05/quiz-result.png" alt="Picture Show faction quiz result screenshot"><figcaption class="note">Quiz 结果卡：身份通行证样式。</figcaption></figure>
       <figure><img src="assets/pictureshow-online-traffic-keyword-homepage-2026-07-05/pass-boundary.png" alt="Picture Show payment boundary screenshot"><figcaption class="note">Payment 区：PayPal/Turnstile 未配置边界。</figcaption></figure>
+      <figure><img src="assets/pictureshow-online-traffic-keyword-homepage-2026-07-05/workers-dev-live.png" alt="Picture Show workers.dev live verification screenshot"><figcaption class="note">workers.dev 公开地址：首屏已渲染为 Picture Show 新站。</figcaption></figure>
     </div>
   </section>
 
@@ -117,8 +135,8 @@
         <tr><td>PayPal 支付方案</td><td><span class="pill ok">pass for local scope</span></td><td>CTA、pricing/payment、Worker checkout、Keychain/env 查找记录和 paid gate 预览边界存在；真实 checkout 因 key 缺失不启用。</td></tr>
         <tr><td>Worker / Turnstile</td><td><span class="pill ok">pass for local scope</span></td><td><code>worker.js</code> 包含 Turnstile 服务端 siteverify；当前未配置 secret 时 checkout 返回配置缺失。</td></tr>
         <tr><td>本地验收</td><td><span class="pill ok">pass</span></td><td>静态检查、HTTP 检查、浏览器桌面/移动/交互检查完成。</td></tr>
-        <tr><td>生产验收</td><td><span class="pill warn">production_pending</span></td><td>本轮未明确要求上线；Cloudflare/DNS/HTTPS/PayPal live checkout/Turnstile/D1/GSC/Bing/IndexNow 未执行。</td></tr>
-        <tr><td>报告与状态一致</td><td><span class="pill ok">pass</span></td><td>报告、最终状态和 resume plan 均写为 <code>local_homepage_complete</code>，不宣称生产完成。</td></tr>
+        <tr><td>生产验收</td><td><span class="pill blocked">production_blocked</span></td><td>workers.dev 已发布并 live 验证；自定义域名被 Cloudflare zone 缺失、Spaceship NS/parking、HTTPS 失败阻塞；PayPal/Turnstile/D1/GSC/Bing/IndexNow 依赖正式域名和 secrets。</td></tr>
+        <tr><td>报告与状态一致</td><td><span class="pill ok">pass</span></td><td>报告、WEBSITE_CHANGELOG、JSON sidecar 和最终状态均写为 <code>workers_dev_published</code> / <code>production_blocked</code>，不宣称生产完成。</td></tr>
       </tbody>
     </table>
   </section>
@@ -132,7 +150,8 @@
         <tr><td>Design</td><td><span class="pill ok">complete</span></td><td>Imperial Field Dossier 视觉完成：沙色、黑色、赤褐、档案纸、细线、坐标、编号感。</td></tr>
         <tr><td>Interactive utility</td><td><span class="pill ok">complete</span></td><td>Quiz、Atlas、Debates、copy result、runtime/payment status 均有交互状态。</td></tr>
         <tr><td>Payment safety</td><td><span class="pill ok">complete locally</span></td><td>未配置时返回 503 和清晰提示，不伪造购买成功。</td></tr>
-        <tr><td>Production</td><td><span class="pill warn">pending</span></td><td>需要 Owner 明确上线或补齐生产 secrets 后继续。</td></tr>
+        <tr><td>Workers.dev production fallback</td><td><span class="pill ok">published</span></td><td>Cloudflare workers.dev 公开 URL 已发布并检查通过。</td></tr>
+        <tr><td>Custom-domain production</td><td><span class="pill blocked">blocked</span></td><td>Cloudflare route、DNS、HTTPS、www 和 parking-page absence 未通过，不能标记 <code>production_complete</code>。</td></tr>
       </tbody>
     </table>
   </section>
@@ -147,6 +166,9 @@
         <tr><td>移动首屏过高</td><td>移动端压缩导航、隐藏首屏长免责声明、降低标题和图高；复验下一段露出约 102px。</td><td>移动验收必须记录导航高度、水平溢出、CTA 可见和下一段露出像素。</td></tr>
         <tr><td>浏览器工具两次超时</td><td>重新连接并拆短调用；保留已完成截图/DOM 证据。</td><td>截图、DOM 审计和视口恢复分开执行，减少单次调用超时。</td></tr>
         <tr><td>SEO 检查命令引号错误</td><td>使用单引号脚本重跑，检查通过。</td><td>复杂 Node one-liner 优先单引号包裹脚本，避免 zsh 解析 braces。</td></tr>
+        <tr><td>workers.dev 根路径循环 307</td><td>发现 Worker 对 <code>/</code> 取 <code>/index.html</code> 时被 Cloudflare Assets 规范化回 <code>/</code>，已改成直接取 <code>/</code> 并重新部署。</td><td>Workers Assets 绑定验收必须包含 <code>curl -L</code> 首页和浏览器 live 检查。</td></tr>
+        <tr><td>正式 route 部署失败</td><td><code>npm run deploy</code> 返回 Cloudflare API code <code>10083</code>，当前账号缺少 <code>pictureshow.online</code> zone。</td><td>上线前先用 DNS-over-HTTPS/Cloudflare zone 检查确认域名归属和 nameserver 状态。</td></tr>
+        <tr><td>workers.dev 浏览器 DOM 评估超时</td><td>浏览器可打开 workers.dev，title 正确并已保存首屏截图；两次 DOM evaluate 超时后，改用截图 + HTTP HTML/资源/API 检查作为线上验收证据。</td><td>公开页 live 验收先跑低成本 URL/title/screenshot，再把 DOM 细查拆成更短调用或用 HTTP 证据兜底。</td></tr>
       </tbody>
     </table>
   </section>
@@ -156,10 +178,10 @@
     <table>
       <thead><tr><th>字段</th><th>内容</th></tr></thead>
       <tbody>
-        <tr><td><code>resumePlan</code></td><td>若 Owner 要求上线：配置 Cloudflare zone/route，设置 <code>PAYPAL_CLIENT_ID</code>、<code>PAYPAL_CLIENT_SECRET</code>、<code>PAYPAL_ENV</code>、<code>TURNSTILE_SECRET_KEY</code>、真实 Turnstile site key，创建/绑定 D1 后运行 Wrangler 部署；再做 HTTPS、apex/www、Worker runtime、PayPal hosted checkout start、sitemap/robots/llms、浏览器主流程和搜索提交验收。</td></tr>
-        <tr><td><code>nextAutomatedAction</code></td><td>等待明确生产上线要求或补齐 PayPal/Turnstile/Cloudflare 配置；本地继续可执行的主流程已完成。</td></tr>
-        <tr><td><code>nonBacklinkBlockingItems</code></td><td>本地交付：无。生产交付：Cloudflare/DNS/HTTPS、PayPal secrets、Turnstile secret/site key、D1、live checkout、GSC/Bing/IndexNow 均未执行，原因是本轮 Skill 默认不把生产上线作为必须项。</td></tr>
-        <tr><td><code>no_early_final_until_all_mandatory_gates_pass</code></td><td><code>true</code> for local homepage scope；生产状态保持 <code>production_pending</code>。</td></tr>
+        <tr><td><code>resumePlan</code></td><td>把 <code>pictureshow.online</code> 添加/迁移到目标 Cloudflare 账号，或在当前 DNS 服务商移除 parking 并配置到 Worker；恢复后运行 <code>npm run deploy</code>，复验 <code>https://pictureshow.online/</code>、<code>https://www.pictureshow.online/</code>、<code>/api/runtime</code>、<code>/api/checkout</code>、<code>/robots.txt</code>、<code>/sitemap.xml</code>、<code>/llms.txt</code>，再提交 GSC/Bing/IndexNow。支付上线还需设置 <code>PAYPAL_CLIENT_ID</code>、<code>PAYPAL_CLIENT_SECRET</code>、<code>PAYPAL_ENV</code>、<code>TURNSTILE_SECRET_KEY</code> 和真实 Turnstile site key；D1 需创建并绑定。</td></tr>
+        <tr><td><code>nextAutomatedAction</code></td><td>等待域名 zone/DNS 进入可绑定状态后，自动恢复入口为：<code>npm run deploy && npm run check</code>，随后执行 live HTTP/API/浏览器/GSC/Bing/IndexNow 验收。</td></tr>
+        <tr><td><code>nonBacklinkBlockingItems</code></td><td>Cloudflare zone 缺失、DNS 仍在 Spaceship、apex HTTP 停车页、apex/www HTTPS 失败、www A 记录 NXDOMAIN、PayPal/Turnstile secrets 缺失、D1 未绑定、GitHub remote/docs repo 不可推送、GSC/Bing/IndexNow 依赖 live HTTPS。</td></tr>
+        <tr><td><code>no_early_final_until_all_mandatory_gates_pass</code></td><td><code>true</code>；当前只能交付 <code>workers_dev_published</code> / <code>production_blocked</code>，不能写 <code>production_complete</code>。</td></tr>
       </tbody>
     </table>
   </section>

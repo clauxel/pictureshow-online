@@ -37,3 +37,19 @@ Required production secrets:
 Optional durable analytics binding:
 
 - `ANALYTICS_DB`
+
+## Deployment Status
+
+Workers.dev preview is published at `https://pictureshow-online.yangdengkui01.workers.dev`.
+
+The custom domain is not production-complete yet. Wrangler route deployment for `pictureshow.online` is blocked because the Cloudflare account does not currently contain the `pictureshow.online` zone. Public DNS still points to Spaceship nameservers and the apex HTTP path serves a registrar parking page.
+
+Use these scripts:
+
+```bash
+npm run check
+npm run deploy:workers-dev
+npm run deploy
+```
+
+`npm run deploy` should be rerun after the domain is added to Cloudflare or DNS is moved to the target Cloudflare zone.

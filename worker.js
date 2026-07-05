@@ -103,7 +103,7 @@ async function serveIndex(request, env) {
     return textResponse('Picture Show Worker is running. Bind SITE_ASSETS to serve index.html.', 'text/plain; charset=utf-8', request)
   }
   const assetUrl = new URL(request.url)
-  assetUrl.pathname = '/index.html'
+  assetUrl.pathname = '/'
   const response = await env.SITE_ASSETS.fetch(new Request(assetUrl, request))
   return withAssetHeaders(response, request, 'text/html; charset=utf-8')
 }
