@@ -1212,6 +1212,63 @@
         }
       };
 
+      const zhFactions = {
+        fremen: {
+          name: '弗雷曼人',
+          line: '你在帝国崩塌的地方活下来。',
+          summary: '你相信纪律、本地知识，以及在稀缺中被证明过的承诺。',
+          doctrine: '稀缺就是法则',
+          risk: '预言的声音太响',
+          ally: '守住水，也守住承诺',
+          field: '沙漠会考验两次'
+        },
+        atreides: {
+          name: '阿特雷德斯家族',
+          line: '荣誉也是一种武器。',
+          summary: '你通过责任、忠诚，以及兑现承诺的公开代价来领导。',
+          doctrine: '以服务获得正当性',
+          risk: '荣誉可能看不见伏击',
+          ally: '把指挥变成庇护',
+          field: '旗帜也会遮住视线'
+        },
+        harkonnen: {
+          name: '哈克南家族',
+          line: '你会先控制房间。',
+          summary: '你很快能看见压力点。控制看起来难看，但很少含糊。',
+          doctrine: '先支配，再讨论',
+          risk: '盟友容易变成临时工具',
+          ally: '知道软弱的代价',
+          field: '恐惧会漏掉信任'
+        },
+        bene: {
+          name: '贝尼·杰瑟里特姐妹会',
+          line: '你在游戏被看见前就开始赢。',
+          summary: '你会注意语言、动机、沉默，以及故事背后的故事。',
+          doctrine: '控制前提',
+          risk: '生命可能变成工具',
+          ally: '先读懂沉默',
+          field: '正确也可能残酷'
+        },
+        imperial: {
+          name: '皇室家族',
+          line: '秩序很昂贵。',
+          summary: '你思考系统、继承、稳定，以及对权力中心的威胁。',
+          doctrine: '平衡每一种威胁',
+          risk: '破坏会变成政策',
+          ally: '维持制度完整',
+          field: '中心害怕魅力'
+        },
+        guild: {
+          name: '宇航公会',
+          line: '最安全的路往往不可见。',
+          summary: '你更重视路线、时机、选择余地，以及不暴露自己的生存方式。',
+          doctrine: '绕开确定性',
+          risk: '中立可能变成依赖',
+          ally: '很早就找到出口',
+          field: '距离也是权力'
+        }
+      };
+
       const questions = [
         {
           text: 'A new ruler arrives on Arrakis. First move?',
@@ -1278,6 +1335,72 @@
         }
       ];
 
+      const zhQuestions = [
+        {
+          text: '一位新统治者抵达阿拉基斯。第一步是什么？',
+          options: [
+            { tag: '审计水源', text: '弄清谁控制路线、沉默和生存。', scores: { fremen: 3, guild: 1 } },
+            { tag: '稳住信任', text: '保护那些背负你名号的人。', scores: { atreides: 3, imperial: 1 } },
+            { tag: '施加压力', text: '在对手行动前，让弱点变得可见。', scores: { harkonnen: 3 } },
+            { tag: '记录低语', text: '倾听神话、婚约和谨慎的话语。', scores: { bene: 3, imperial: 1 } }
+          ]
+        },
+        {
+          text: '一个预言正在帮助你的阵营。你担心什么？',
+          options: [
+            { tag: '自主权', text: '一个符号可能会盖过人民自己的声音。', scores: { fremen: 2, atreides: 1 } },
+            { tag: '实用性', text: '如果神话能制造秩序，那就没有问题。', scores: { bene: 2, imperial: 1 } },
+            { tag: '控制权', text: '任何不是你亲手种下的故事都值得警惕。', scores: { harkonnen: 3 } },
+            { tag: '流动性', text: '大规模信仰会打破稳定路线。', scores: { guild: 3 } }
+          ]
+        },
+        {
+          text: '一个腐烂的联盟带来利润。你会：',
+          options: [
+            { tag: '拒绝', text: '拒绝，然后准备迎接报复。', scores: { atreides: 3 } },
+            { tag: '利用', text: '找出压力点，再把它们反过来使用。', scores: { harkonnen: 2, bene: 1 } },
+            { tag: '绑定', text: '让交易公开，并让惩罚可执行。', scores: { imperial: 3 } },
+            { tag: '避开', text: '保持距离，保留选择。', scores: { guild: 3, fremen: 1 } }
+          ]
+        },
+        {
+          text: '补给有限。最好的领导者会：',
+          options: [
+            { tag: '严格配给', text: '制定所有人都必须遵守的规则。', scores: { fremen: 3, atreides: 1 } },
+            { tag: '维持士气', text: '把恐惧变成队形。', scores: { atreides: 3 } },
+            { tag: '切断损失', text: '停止假装每一种代价都相等。', scores: { harkonnen: 2, imperial: 1 } },
+            { tag: '读懂恐慌', text: '在人们明白原因前先移动他们。', scores: { bene: 2, guild: 1 } }
+          ]
+        },
+        {
+          text: '香料应该属于：',
+          options: [
+            { tag: '阿拉基斯', text: '那些承受开采代价的人。', scores: { fremen: 3, atreides: 1 } },
+            { tag: '王座', text: '一个能防止崩溃的中心。', scores: { imperial: 3 } },
+            { tag: '持有者', text: '库存由力量决定。', scores: { harkonnen: 3 } },
+            { tag: '网络', text: '没有任何单一阵营应该拥有运输。', scores: { guild: 3, bene: 1 } }
+          ]
+        },
+        {
+          text: '你最好的武器是什么？',
+          options: [
+            { tag: '誓言', text: '一个可以被衡量的承诺。', scores: { atreides: 3 } },
+            { tag: '稀缺', text: '由需要训练出来的纪律。', scores: { fremen: 3 } },
+            { tag: '恐惧', text: '比仁慈更快抵达的后果。', scores: { harkonnen: 3 } },
+            { tag: '训练', text: '呼吸、声音、时机和前提。', scores: { bene: 3, guild: 1 } }
+          ]
+        },
+        {
+          text: '生于阿拉基斯，你加入：',
+          options: [
+            { tag: '西奇', text: '了解这颗星球的隐秘社群。', scores: { fremen: 4 } },
+            { tag: '家政服务', text: '一位以荣誉庇佑人民的领袖。', scores: { atreides: 3, imperial: 1 } },
+            { tag: '阴影', text: '悄然塑造结果的网络。', scores: { bene: 3, guild: 1 } },
+            { tag: '权力阶梯', text: '在下一届政权更迭中幸存下来的一方。', scores: { harkonnen: 2, imperial: 2 } }
+          ]
+        }
+      ];
+
       const state = {
         index: 0,
         history: [],
@@ -1297,6 +1420,27 @@
       const copyResult = document.getElementById('copyResult');
       const toast = document.getElementById('toast');
 
+      function pageLooksChinese() {
+        const translatedClass = document.documentElement.className || '';
+        const lang = document.documentElement.getAttribute('lang') || '';
+        const stableText = [
+          document.querySelector('#quiz h2')?.textContent || '',
+          document.querySelector('#faq h2')?.textContent || '',
+          document.querySelector('.hero h1')?.textContent || ''
+        ].join(' ');
+        return /^zh/i.test(lang) ||
+          translatedClass.includes('translated') ||
+          /[\u4e00-\u9fff]/.test(stableText);
+      }
+
+      function activeQuestions() {
+        return pageLooksChinese() ? zhQuestions : questions;
+      }
+
+      function activeFactions() {
+        return pageLooksChinese() ? zhFactions : factions;
+      }
+
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add('visible');
@@ -1305,9 +1449,11 @@
       }
 
       function renderQuestion() {
-        const current = questions[state.index];
-        quizStep.textContent = 'Question ' + Math.min(state.index + 1, questions.length) + ' / ' + questions.length;
-        quizProgress.style.width = String((state.index / questions.length) * 100) + '%';
+        const source = activeQuestions();
+        const current = source[state.index];
+        const stepText = pageLooksChinese() ? '问题 ' : 'Question ';
+        quizStep.textContent = stepText + Math.min(state.index + 1, source.length) + ' / ' + source.length;
+        quizProgress.style.width = String((state.index / source.length) * 100) + '%';
         backQuestion.disabled = state.history.length === 0;
         questionTitle.textContent = current.text;
         options.innerHTML = '';
@@ -1346,7 +1492,7 @@
       }
 
       function renderResult(key) {
-        const result = factions[key];
+        const result = activeFactions()[key];
         resultEmpty.hidden = true;
         resultCard.hidden = false;
         document.getElementById('resultFaction').textContent = result.name;
@@ -1385,11 +1531,13 @@
 
       copyResult.addEventListener('click', async () => {
         if (!state.result) return;
-        const result = factions[state.result];
-        const text = 'Picture Show gave me ' + result.name + ': ' + result.line + ' https://pictureshow.online/';
+        const result = activeFactions()[state.result];
+        const text = pageLooksChinese()
+          ? 'Picture Show 给我的《沙丘》阵营是 ' + result.name + '：' + result.line + ' https://pictureshow.online/'
+          : 'Picture Show gave me ' + result.name + ': ' + result.line + ' https://pictureshow.online/';
         try {
           await navigator.clipboard.writeText(text);
-          showToast('Copied.');
+          showToast(pageLooksChinese() ? '已复制。' : 'Copied.');
         } catch {
           showToast(text);
         }
