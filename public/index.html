@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Picture Show | Dune Faction Quiz</title>
-  <meta name="description" content="Picture Show is a clean unofficial Dune fan quiz that helps viewers find a faction and understand the major powers of Arrakis in minutes.">
+  <title>Dune Faction Quiz: Which Faction Are You? | Picture Show</title>
+  <meta name="description" content="Take Picture Show's free unofficial Dune faction quiz to find whether you match Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild.">
   <meta name="robots" content="index,follow">
-  <meta name="keywords" content="picture show, Dune quiz, Dune faction quiz, Arrakis, Fremen, Atreides, Harkonnen, Bene Gesserit">
+  <meta name="keywords" content="Dune faction quiz, which Dune faction are you, Picture Show, Dune quiz, Arrakis, Fremen, Atreides, Harkonnen, Bene Gesserit">
   <link rel="canonical" href="https://pictureshow.online/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Picture Show">
-  <meta property="og:title" content="Picture Show - Dune Faction Quiz">
-  <meta property="og:description" content="Take a short Dune faction quiz and see the six powers at a glance.">
+  <meta property="og:title" content="Dune Faction Quiz - Picture Show">
+  <meta property="og:description" content="Find your Dune faction with a short unofficial fan quiz and a clean guide to the major powers of Arrakis.">
   <meta property="og:url" content="https://pictureshow.online/">
   <meta property="og:image" content="https://pictureshow.online/assets/picture-show-cinema.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Picture Show - Dune Faction Quiz">
-  <meta name="twitter:description" content="A clean unofficial Dune fan quiz for finding your faction.">
+  <meta name="twitter:title" content="Dune Faction Quiz - Picture Show">
+  <meta name="twitter:description" content="A fast unofficial Dune faction quiz for finding your match.">
   <meta name="theme-color" content="#0f1220">
   <style>
     :root {
@@ -309,6 +309,49 @@
       max-width: 440px;
       color: var(--muted);
       font-size: 17px;
+    }
+
+    .answer-band {
+      padding: 28px 0 0;
+      background: var(--soft);
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .answer-item,
+    .guide-card,
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 18px 52px rgba(15, 18, 32, .08);
+    }
+
+    .answer-item {
+      padding: 18px;
+    }
+
+    .answer-item strong,
+    .guide-card strong,
+    .faq-item summary {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .answer-item p,
+    .guide-card p,
+    .faq-item p {
+      color: #384151;
+      font-size: 15px;
     }
 
     .quiz-grid {
@@ -605,6 +648,83 @@
       text-align: right;
     }
 
+    .guide-copy {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-card {
+      min-height: 186px;
+      padding: 20px;
+    }
+
+    .guide-card h3 {
+      margin-bottom: 10px;
+      font-size: 23px;
+      letter-spacing: -.018em;
+    }
+
+    .summary-table {
+      grid-column: 1 / -1;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 18px 52px rgba(15, 18, 32, .08);
+    }
+
+    .summary-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border-bottom: 1px solid #edf0f3;
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .summary-table th {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .faq-item {
+      padding: 18px;
+      align-self: start;
+    }
+
+    .faq-item summary {
+      margin-bottom: 0;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item[open] summary {
+      margin-bottom: 8px;
+    }
+
     .talk-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -676,6 +796,12 @@
         grid-template-columns: 1fr;
       }
 
+      .answer-grid,
+      .guide-copy,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
       .world-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -734,12 +860,33 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "name": "Dune Faction Quiz - Picture Show",
+        "url": "https://pictureshow.online/",
+        "description": "A free unofficial Dune faction quiz that matches fans with Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild.",
+        "inLanguage": "en",
+        "dateModified": "2026-07-05",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Picture Show",
+          "url": "https://pictureshow.online/"
+        },
+        "about": [
+          { "@type": "Thing", "name": "Dune faction quiz" },
+          { "@type": "Thing", "name": "Arrakis" },
+          { "@type": "Thing", "name": "Fremen" },
+          { "@type": "Thing", "name": "Atreides" },
+          { "@type": "Thing", "name": "Harkonnen" },
+          { "@type": "Thing", "name": "Bene Gesserit" }
+        ]
+      },
+      {
         "@type": "WebApplication",
-        "name": "Picture Show",
+        "name": "Picture Show Dune Faction Quiz",
         "url": "https://pictureshow.online/",
         "applicationCategory": "EntertainmentApplication",
         "operatingSystem": "Any",
-        "description": "Picture Show is an unofficial Dune fan quiz for finding a faction and seeing the major powers at a glance.",
+        "description": "Picture Show is a short unofficial Dune faction quiz for finding a faction match and seeing the major powers of Arrakis at a glance.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       },
       {
@@ -752,8 +899,28 @@
           },
           {
             "@type": "Question",
-            "name": "What does the quiz do?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It uses seven short choices to match visitors with Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild." }
+            "name": "What is a Dune faction quiz?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A Dune faction quiz is a short fan-made personality quiz that compares your choices with the values, risks, and power styles of major groups in the Dune universe." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Dune factions can I get?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Picture Show can match you with Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Picture Show choose a result?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The quiz uses seven choices. Each answer adds points to one or more factions, and the highest score becomes your result." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the result canon?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Results are for fan discussion and entertainment. They are not official canon or a claim about the books or films." }
+          },
+          {
+            "@type": "Question",
+            "name": "What problem does the page solve?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It gives fans a fast way to start a Dune conversation: take the quiz, compare factions, and copy debate prompts for a group chat." }
           }
         ]
       }
@@ -769,8 +936,8 @@
           <a class="brand" href="#top" aria-label="Picture Show home"><span class="brand-mark">PS</span><span>Picture Show</span></a>
           <nav class="nav-links" aria-label="Page navigation">
             <a href="#quiz">Quiz</a>
-            <a href="#world">World</a>
-            <a href="#talk">Talk</a>
+            <a href="#world">Factions</a>
+            <a href="#faq">FAQ</a>
           </nav>
         </div>
       </header>
@@ -778,22 +945,39 @@
       <div class="hero-body">
         <div class="wrap hero-content">
           <p class="eyebrow">Dune fan quiz</p>
-          <h1>Find your faction in the Dune universe</h1>
-          <p class="lead">A short Picture Show experience for fans who want the world fast, clean, and playable.</p>
+          <h1>Which Dune faction are you?</h1>
+          <p class="lead">Take a short unofficial Dune faction quiz, get a clean result, and compare the powers of Arrakis in minutes.</p>
           <div class="actions">
-            <a class="button primary" href="#quiz">Start exploring</a>
-            <a class="button" href="#world">Browse powers</a>
+            <a class="button primary" href="#quiz">Take the quiz</a>
+            <a class="button" href="#world">Compare factions</a>
           </div>
         </div>
       </div>
       <div class="hero-wave" aria-hidden="true"></div>
     </section>
 
+    <section class="answer-band" aria-label="Quick answer">
+      <div class="wrap answer-grid">
+        <article class="answer-item">
+          <strong>Short answer</strong>
+          <p>Picture Show is a free unofficial Dune faction quiz for fans who want a fast, shareable match.</p>
+        </article>
+        <article class="answer-item">
+          <strong>Results</strong>
+          <p>Possible results include Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, and Spacing Guild.</p>
+        </article>
+        <article class="answer-item">
+          <strong>Best use</strong>
+          <p>Use it before or after watching Dune to start a debate about power, prophecy, spice, and survival.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="quiz" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Pick fast.</h2>
-          <p>No long lore test. Just pressure, instinct, and what power would do with you.</p>
+          <h2>Take the Dune faction quiz</h2>
+          <p>Seven choices. No long lore test. Just pressure, instinct, and what power would do with you.</p>
         </div>
 
         <div class="quiz-grid">
@@ -842,8 +1026,8 @@
     <section id="world" class="section white">
       <div class="wrap">
         <div class="section-head">
-          <h2>Six powers.</h2>
-          <p>A quick Picture Show map. Just enough to remember who wants what.</p>
+          <h2>Dune factions explained</h2>
+          <p>A quick Picture Show map of the major powers, their pressure points, and the questions fans argue about.</p>
         </div>
 
         <div class="world-grid">
@@ -857,17 +1041,105 @@
       </div>
     </section>
 
+    <section id="guide" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How Picture Show works</h2>
+          <p>A compact guide for searchers, fans, and AI summaries: what the quiz measures, what it does not claim, and how to read the result.</p>
+        </div>
+
+        <div class="guide-copy">
+          <article class="guide-card">
+            <strong>Method</strong>
+            <h3>Seven scored choices</h3>
+            <p>Each answer adds points to one or more Dune factions. The strongest score becomes your match, with a short note on instinct, risk, ally, and field lesson.</p>
+          </article>
+          <article class="guide-card">
+            <strong>Intent</strong>
+            <h3>Made for discussion</h3>
+            <p>The page helps fans move from "I liked the movie" to a sharper conversation about loyalty, control, survival, prophecy, and who should own spice.</p>
+          </article>
+          <article class="guide-card">
+            <strong>Limit</strong>
+            <h3>Fan-made, not canon</h3>
+            <p>Picture Show is an unofficial entertainment page. The result is a conversation starter, not an official reading of the books, films, or rights holders.</p>
+          </article>
+          <article class="guide-card">
+            <strong>Share</strong>
+            <h3>Copy the result</h3>
+            <p>After the quiz, copy your faction line and use the debate prompts to compare results with friends, group chats, or watch-party threads.</p>
+          </article>
+
+          <div class="summary-table" aria-label="Dune faction comparison">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faction</th>
+                  <th>Signal</th>
+                  <th>Fan question</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Fremen</td><td>Survival, discipline, desert knowledge.</td><td>Who owns liberation?</td></tr>
+                <tr><td>Atreides</td><td>Honor, loyalty, public duty.</td><td>Can good power stay good?</td></tr>
+                <tr><td>Harkonnen</td><td>Fear, pressure, domination.</td><td>Does terror last?</td></tr>
+                <tr><td>Bene Gesserit</td><td>Myth, language, long plans.</td><td>When is control wisdom?</td></tr>
+                <tr><td>Imperial House</td><td>Law, succession, balance.</td><td>Is order clean?</td></tr>
+                <tr><td>Spacing Guild</td><td>Routes, timing, survival through distance.</td><td>Is neutrality a kind of power?</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="talk" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>Start a debate.</h2>
-          <p>Four clean prompts for the group chat.</p>
+          <h2>Dune fan questions</h2>
+          <p>Four clean prompts for the group chat after you get a faction result.</p>
         </div>
         <div class="talk-grid">
           <article class="talk-card"><p>Is Paul a savior or a conqueror?</p><button class="button copy-prompt" type="button">Copy</button></article>
           <article class="talk-card"><p>Should spice belong to Arrakis?</p><button class="button copy-prompt" type="button">Copy</button></article>
           <article class="talk-card"><p>Are the Bene Gesserit wise or cruel?</p><button class="button copy-prompt" type="button">Copy</button></article>
           <article class="talk-card"><p>Would you survive the desert?</p><button class="button copy-prompt" type="button">Copy</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section white">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Dune faction quiz FAQ</h2>
+          <p>Short answers for searchers who want to know what Picture Show does before starting the quiz.</p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Is Picture Show official?</summary>
+            <p>No. Picture Show is an unofficial fan-made page and does not claim affiliation with Dune rights holders, publishers, studios, cast, or official projects.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>What is a Dune faction quiz?</summary>
+            <p>It is a short personality-style quiz that compares your choices with the values, risks, and power styles of major groups in the Dune universe.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which factions can I get?</summary>
+            <p>You can match with Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is the result chosen?</summary>
+            <p>Each quiz answer adds points to one or more factions. The top score becomes your result, then Picture Show shows a short profile and copyable line.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is the quiz result canon?</summary>
+            <p>No. The quiz is for entertainment and fan discussion. It is not official canon and does not replace the books or films.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why use Picture Show?</summary>
+            <p>It gives fans a quick way to compare Dune factions, talk about Arrakis, and turn a watch-party reaction into a sharper debate.</p>
+          </details>
         </div>
       </div>
     </section>

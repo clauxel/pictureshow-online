@@ -1,23 +1,30 @@
 # Picture Show
 
-Picture Show is an unofficial fan-made interactive field dossier for Dune discussion.
+Picture Show is a free unofficial Dune faction quiz for fans who want a fast, shareable result and a compact guide to the major powers of Arrakis.
 
 Canonical URL: https://pictureshow.online/
 Updated: 2026-07-05
+Primary keyword group: Dune faction quiz; which Dune faction are you
 Support: support@aigeamy.com
 
 Primary purpose:
-- Help visitors identify a Dune faction through a seven-question values and survival quiz.
-- Explain the setting through six concise dossier cards: Arrakis, Caladan, Giedi Prime, Imperial House, Bene Gesserit, and Fremen.
-- Prompt discussion about Paul, spice ownership, Bene Gesserit influence, and Arrakis identity.
+- Help visitors answer "Which Dune faction are you?" through a seven-question fan quiz.
+- Match quiz takers with Fremen, Atreides, Harkonnen, Bene Gesserit, Imperial House, or Spacing Guild.
+- Explain the result with short notes about instinct, risk, ally, and field lesson.
+- Provide a compact comparison of Dune factions and copyable fan debate prompts.
+
+How the quiz works:
+- Each answer adds points to one or more factions.
+- The highest score becomes the result.
+- The result is meant for entertainment, watch-party discussion, and group chat sharing.
 
 Important boundaries:
 - Picture Show is unofficial and fan-made.
-- It does not claim affiliation, endorsement, or authorization from Dune rights holders, studios, publishers, cast, or official projects.
+- It does not claim affiliation, endorsement, or authorization from Dune rights holders, publishers, studios, cast, or official projects.
 - It does not use official movie stills, logos, actor likenesses, or copied proprietary copy.
-- Paid passes, when configured, are for original export templates and archive maintenance support only, not for official Dune media.
+- Quiz results are not canon and should not be treated as official interpretation of the books or films.
 
 Core pages:
-- Homepage: https://pictureshow.online/
-- Runtime endpoint: https://pictureshow.online/api/runtime
-- Checkout endpoint: https://pictureshow.online/api/checkout
+- Homepage and quiz: https://pictureshow.online/
+- Sitemap: https://pictureshow.online/sitemap.xml
+- Robots: https://pictureshow.online/robots.txt
