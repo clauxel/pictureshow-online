@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "node --check worker.js && node scripts/validate-site.mjs",
+    "configure:cloudflare": "node scripts/configure-cloudflare-launch.mjs",
     "deploy": "../saas-management-platform/node_modules/.bin/wrangler deploy",
     "deploy:workers-dev": "../saas-management-platform/node_modules/.bin/wrangler deploy -c wrangler.workers-dev.toml --keep-vars",
     "dev:worker": "../saas-management-platform/node_modules/.bin/wrangler dev --port 8799 --ip 127.0.0.1"

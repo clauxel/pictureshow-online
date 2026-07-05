@@ -42,14 +42,21 @@ Optional durable analytics binding:
 
 Workers.dev preview is published at `https://pictureshow-online.yangdengkui01.workers.dev`.
 
-The custom domain is not production-complete yet. Wrangler route deployment for `pictureshow.online` is blocked because the Cloudflare account does not currently contain the `pictureshow.online` zone. Public DNS still points to Spaceship nameservers and the apex HTTP path serves a registrar parking page.
+The custom domain has been configured through Cloudflare and Spaceship API automation:
+
+- Cloudflare zone: active.
+- Assigned nameservers: `archer.ns.cloudflare.com`, `sydney.ns.cloudflare.com`.
+- Apex/www DNS: proxied Cloudflare A records.
+- Worker routes: `pictureshow.online/*` and `www.pictureshow.online/*`.
+- Latest Worker deploy: `39fabe13-44c2-42c8-8d15-05b9491b8cc6`.
+
+Production status is `production_pending` until Cloudflare Universal SSL finishes validation and apex/www HTTPS return live 200/redirect checks.
 
 Use these scripts:
 
 ```bash
 npm run check
+npm run configure:cloudflare
 npm run deploy:workers-dev
 npm run deploy
 ```
-
-`npm run deploy` should be rerun after the domain is added to Cloudflare or DNS is moved to the target Cloudflare zone.
